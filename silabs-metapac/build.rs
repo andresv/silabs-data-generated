@@ -1,6 +1,5 @@
 use std::env;
-#[cfg(feature = "rt")]
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 enum GetOneError {
     None,
@@ -23,8 +22,14 @@ impl<T: Iterator> IteratorExt for T {
     }
 }
 
+/// Read a generated one-item-per-line list and join it with spaces.
+fn read_list(path: &Path) -> String {
+    println!("cargo:rerun-if-changed={}", path.display());
+    let text = std::fs::read_to_string(path).unwrap_or_else(|e| panic!("read {}: {e}", path.display()));
+    text.lines().filter(|l| !l.is_empty()).collect::<Vec<_>>().join(" ")
+}
+
 fn main() {
-    #[cfg(feature = "rt")]
     let crate_dir = PathBuf::from(env::var_os("CARGO_MANIFEST_DIR").unwrap());
 
     let chip_name = match env::vars()
@@ -40,21 +45,36 @@ fn main() {
     .unwrap()
     .to_ascii_lowercase();
 
-    #[cfg(feature = "rt")]
-    println!(
-        "cargo:rustc-link-search={}/src/chips/{}",
-        crate_dir.display(),
-        chip_name,
-    );
+    let chip_dir = crate_dir.join("src/chips").join(&chip_name);
+    let out_dir = PathBuf::from(env::var_os("OUT_DIR").unwrap());
+    for (enabled, file) in [(cfg!(feature = "rt"), "device.x"), (cfg!(feature = "memory-x"), "memory.x")] {
+        if enabled {
+            let from = chip_dir.join(file);
+            println!("cargo:rerun-if-changed={}", from.display());
+            std::fs::copy(&from, out_dir.join(file)).unwrap_or_else(|e| panic!("copy {}: {e}", from.display()));
+        }
+    }
+    println!("cargo:rustc-link-search={}", out_dir.display());
 
-    // Mirror stm32-metapac's env-var-driven include pattern: emit the
-    // selected chip's pac.rs / metadata.rs paths so `lib.rs` can collapse
-    // 66 cfg-gated `include!`s into a single `include!(env!(...))`.
+    // Give `lib.rs` the chip's pac.rs and metadata.rs paths, so it needs one
+    // `include!(env!(...))` and not one cfg-gated `include!` per chip.
     println!("cargo:rustc-env=SILABS_METAPAC_PAC_PATH=chips/{}/pac.rs", chip_name);
     println!(
         "cargo:rustc-env=SILABS_METAPAC_METADATA_PATH=chips/{}/metadata.rs",
         chip_name
     );
+
+    // `links = "silabs-metapac"` metadata. Cargo passes each key to the
+    // build script of every direct dependent as `DEP_SILABS_METAPAC_<KEY>`.
+    // A dependent re-emits `cfgs` as `cargo:rustc-cfg` and `check_cfgs` as
+    // `cargo:rustc-check-cfg`. Then it can use `#[cfg(letimer_s0v1)]` without
+    // its own chip features. Both lists are space-separated.
+    println!("cargo::metadata=chip={chip_name}");
+    println!(
+        "cargo::metadata=cfgs={}",
+        read_list(&crate_dir.join("src/chips").join(&chip_name).join("cfgs.txt"))
+    );
+    println!("cargo::metadata=check_cfgs={}", read_list(&crate_dir.join("src/check_cfgs.txt")));
 
     println!("cargo:rerun-if-changed=build.rs");
 }

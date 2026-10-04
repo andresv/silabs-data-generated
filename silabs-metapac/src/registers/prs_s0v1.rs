@@ -1,0 +1,2853 @@
+use crate::metadata::ir::*;
+
+pub static REGISTERS: IR = IR {
+    blocks: &[Block {
+        name: "Prs",
+        extends: None,
+        description: Some("PRS peripheral."),
+        items: &[
+            BlockItem {
+                name: "swpulse",
+                description: Some("Software Pulse Register."),
+                array: None,
+                byte_offset: 0,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::Write,
+                    bit_size: 32,
+                    fieldset: Some("Swpulse"),
+                }),
+            },
+            BlockItem {
+                name: "swlevel",
+                description: Some("Software Level Register."),
+                array: None,
+                byte_offset: 4,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Swlevel"),
+                }),
+            },
+            BlockItem {
+                name: "route",
+                description: Some("I/O Routing Register."),
+                array: None,
+                byte_offset: 8,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Route"),
+                }),
+            },
+            BlockItem {
+                name: "ch0_ctrl",
+                description: Some("Channel Control Register."),
+                array: None,
+                byte_offset: 16,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Ch0Ctrl"),
+                }),
+            },
+            BlockItem {
+                name: "ch1_ctrl",
+                description: Some("Channel Control Register."),
+                array: None,
+                byte_offset: 20,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Ch1Ctrl"),
+                }),
+            },
+            BlockItem {
+                name: "ch2_ctrl",
+                description: Some("Channel Control Register."),
+                array: None,
+                byte_offset: 24,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Ch2Ctrl"),
+                }),
+            },
+            BlockItem {
+                name: "ch3_ctrl",
+                description: Some("Channel Control Register."),
+                array: None,
+                byte_offset: 28,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Ch3Ctrl"),
+                }),
+            },
+            BlockItem {
+                name: "ch4_ctrl",
+                description: Some("Channel Control Register."),
+                array: None,
+                byte_offset: 32,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Ch4Ctrl"),
+                }),
+            },
+            BlockItem {
+                name: "ch5_ctrl",
+                description: Some("Channel Control Register."),
+                array: None,
+                byte_offset: 36,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Ch5Ctrl"),
+                }),
+            },
+            BlockItem {
+                name: "ch6_ctrl",
+                description: Some("Channel Control Register."),
+                array: None,
+                byte_offset: 40,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Ch6Ctrl"),
+                }),
+            },
+            BlockItem {
+                name: "ch7_ctrl",
+                description: Some("Channel Control Register."),
+                array: None,
+                byte_offset: 44,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Ch7Ctrl"),
+                }),
+            },
+            BlockItem {
+                name: "ch8_ctrl",
+                description: Some("Channel Control Register."),
+                array: None,
+                byte_offset: 48,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Ch8Ctrl"),
+                }),
+            },
+            BlockItem {
+                name: "ch9_ctrl",
+                description: Some("Channel Control Register."),
+                array: None,
+                byte_offset: 52,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Ch9Ctrl"),
+                }),
+            },
+            BlockItem {
+                name: "ch10_ctrl",
+                description: Some("Channel Control Register."),
+                array: None,
+                byte_offset: 56,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Ch10Ctrl"),
+                }),
+            },
+            BlockItem {
+                name: "ch11_ctrl",
+                description: Some("Channel Control Register."),
+                array: None,
+                byte_offset: 60,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Ch11Ctrl"),
+                }),
+            },
+        ],
+    }],
+    fieldsets: &[
+        FieldSet {
+            name: "Ch0Ctrl",
+            extends: None,
+            description: Some("Channel Control Register."),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "sigsel",
+                    description: Some("Signal Select."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 3,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "sourcesel",
+                    description: Some("Source Select."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 6,
+                    array: None,
+                    enumm: Some("Ch0CtrlSourcesel"),
+                },
+                Field {
+                    name: "edsel",
+                    description: Some("Edge Detect Select."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
+                    bit_size: 2,
+                    array: None,
+                    enumm: Some("Ch0CtrlEdsel"),
+                },
+                Field {
+                    name: "async_",
+                    description: Some("Asynchronous reflex."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "Ch10Ctrl",
+            extends: None,
+            description: Some("Channel Control Register."),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "sigsel",
+                    description: Some("Signal Select."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 3,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "sourcesel",
+                    description: Some("Source Select."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 6,
+                    array: None,
+                    enumm: Some("Ch10CtrlSourcesel"),
+                },
+                Field {
+                    name: "edsel",
+                    description: Some("Edge Detect Select."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
+                    bit_size: 2,
+                    array: None,
+                    enumm: Some("Ch10CtrlEdsel"),
+                },
+                Field {
+                    name: "async_",
+                    description: Some("Asynchronous reflex."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "Ch11Ctrl",
+            extends: None,
+            description: Some("Channel Control Register."),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "sigsel",
+                    description: Some("Signal Select."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 3,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "sourcesel",
+                    description: Some("Source Select."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 6,
+                    array: None,
+                    enumm: Some("Ch11CtrlSourcesel"),
+                },
+                Field {
+                    name: "edsel",
+                    description: Some("Edge Detect Select."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
+                    bit_size: 2,
+                    array: None,
+                    enumm: Some("Ch11CtrlEdsel"),
+                },
+                Field {
+                    name: "async_",
+                    description: Some("Asynchronous reflex."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "Ch1Ctrl",
+            extends: None,
+            description: Some("Channel Control Register."),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "sigsel",
+                    description: Some("Signal Select."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 3,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "sourcesel",
+                    description: Some("Source Select."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 6,
+                    array: None,
+                    enumm: Some("Ch1CtrlSourcesel"),
+                },
+                Field {
+                    name: "edsel",
+                    description: Some("Edge Detect Select."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
+                    bit_size: 2,
+                    array: None,
+                    enumm: Some("Ch1CtrlEdsel"),
+                },
+                Field {
+                    name: "async_",
+                    description: Some("Asynchronous reflex."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "Ch2Ctrl",
+            extends: None,
+            description: Some("Channel Control Register."),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "sigsel",
+                    description: Some("Signal Select."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 3,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "sourcesel",
+                    description: Some("Source Select."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 6,
+                    array: None,
+                    enumm: Some("Ch2CtrlSourcesel"),
+                },
+                Field {
+                    name: "edsel",
+                    description: Some("Edge Detect Select."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
+                    bit_size: 2,
+                    array: None,
+                    enumm: Some("Ch2CtrlEdsel"),
+                },
+                Field {
+                    name: "async_",
+                    description: Some("Asynchronous reflex."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "Ch3Ctrl",
+            extends: None,
+            description: Some("Channel Control Register."),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "sigsel",
+                    description: Some("Signal Select."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 3,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "sourcesel",
+                    description: Some("Source Select."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 6,
+                    array: None,
+                    enumm: Some("Ch3CtrlSourcesel"),
+                },
+                Field {
+                    name: "edsel",
+                    description: Some("Edge Detect Select."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
+                    bit_size: 2,
+                    array: None,
+                    enumm: Some("Ch3CtrlEdsel"),
+                },
+                Field {
+                    name: "async_",
+                    description: Some("Asynchronous reflex."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "Ch4Ctrl",
+            extends: None,
+            description: Some("Channel Control Register."),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "sigsel",
+                    description: Some("Signal Select."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 3,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "sourcesel",
+                    description: Some("Source Select."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 6,
+                    array: None,
+                    enumm: Some("Ch4CtrlSourcesel"),
+                },
+                Field {
+                    name: "edsel",
+                    description: Some("Edge Detect Select."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
+                    bit_size: 2,
+                    array: None,
+                    enumm: Some("Ch4CtrlEdsel"),
+                },
+                Field {
+                    name: "async_",
+                    description: Some("Asynchronous reflex."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "Ch5Ctrl",
+            extends: None,
+            description: Some("Channel Control Register."),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "sigsel",
+                    description: Some("Signal Select."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 3,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "sourcesel",
+                    description: Some("Source Select."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 6,
+                    array: None,
+                    enumm: Some("Ch5CtrlSourcesel"),
+                },
+                Field {
+                    name: "edsel",
+                    description: Some("Edge Detect Select."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
+                    bit_size: 2,
+                    array: None,
+                    enumm: Some("Ch5CtrlEdsel"),
+                },
+                Field {
+                    name: "async_",
+                    description: Some("Asynchronous reflex."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "Ch6Ctrl",
+            extends: None,
+            description: Some("Channel Control Register."),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "sigsel",
+                    description: Some("Signal Select."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 3,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "sourcesel",
+                    description: Some("Source Select."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 6,
+                    array: None,
+                    enumm: Some("Ch6CtrlSourcesel"),
+                },
+                Field {
+                    name: "edsel",
+                    description: Some("Edge Detect Select."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
+                    bit_size: 2,
+                    array: None,
+                    enumm: Some("Ch6CtrlEdsel"),
+                },
+                Field {
+                    name: "async_",
+                    description: Some("Asynchronous reflex."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "Ch7Ctrl",
+            extends: None,
+            description: Some("Channel Control Register."),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "sigsel",
+                    description: Some("Signal Select."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 3,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "sourcesel",
+                    description: Some("Source Select."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 6,
+                    array: None,
+                    enumm: Some("Ch7CtrlSourcesel"),
+                },
+                Field {
+                    name: "edsel",
+                    description: Some("Edge Detect Select."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
+                    bit_size: 2,
+                    array: None,
+                    enumm: Some("Ch7CtrlEdsel"),
+                },
+                Field {
+                    name: "async_",
+                    description: Some("Asynchronous reflex."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "Ch8Ctrl",
+            extends: None,
+            description: Some("Channel Control Register."),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "sigsel",
+                    description: Some("Signal Select."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 3,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "sourcesel",
+                    description: Some("Source Select."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 6,
+                    array: None,
+                    enumm: Some("Ch8CtrlSourcesel"),
+                },
+                Field {
+                    name: "edsel",
+                    description: Some("Edge Detect Select."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
+                    bit_size: 2,
+                    array: None,
+                    enumm: Some("Ch8CtrlEdsel"),
+                },
+                Field {
+                    name: "async_",
+                    description: Some("Asynchronous reflex."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "Ch9Ctrl",
+            extends: None,
+            description: Some("Channel Control Register."),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "sigsel",
+                    description: Some("Signal Select."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 3,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "sourcesel",
+                    description: Some("Source Select."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 6,
+                    array: None,
+                    enumm: Some("Ch9CtrlSourcesel"),
+                },
+                Field {
+                    name: "edsel",
+                    description: Some("Edge Detect Select."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
+                    bit_size: 2,
+                    array: None,
+                    enumm: Some("Ch9CtrlEdsel"),
+                },
+                Field {
+                    name: "async_",
+                    description: Some("Asynchronous reflex."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "Route",
+            extends: None,
+            description: Some("I/O Routing Register."),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "ch0pen",
+                    description: Some("CH0 Pin Enable."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ch1pen",
+                    description: Some("CH1 Pin Enable."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ch2pen",
+                    description: Some("CH2 Pin Enable."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ch3pen",
+                    description: Some("CH3 Pin Enable."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "location",
+                    description: Some("I/O Location."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                    bit_size: 3,
+                    array: None,
+                    enumm: Some("Location"),
+                },
+            ],
+        },
+        FieldSet {
+            name: "Swlevel",
+            extends: None,
+            description: Some("Software Level Register."),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "ch0level",
+                    description: Some("Channel 0 Software Level."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ch1level",
+                    description: Some("Channel 1 Software Level."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ch2level",
+                    description: Some("Channel 2 Software Level."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ch3level",
+                    description: Some("Channel 3 Software Level."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ch4level",
+                    description: Some("Channel 4 Software Level."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ch5level",
+                    description: Some("Channel 5 Software Level."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ch6level",
+                    description: Some("Channel 6 Software Level."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ch7level",
+                    description: Some("Channel 7 Software Level."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ch8level",
+                    description: Some("Channel 8 Software Level."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ch9level",
+                    description: Some("Channel 9 Software Level."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ch10level",
+                    description: Some("Channel 10 Software Level."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ch11level",
+                    description: Some("Channel 11 Software Level."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "Swpulse",
+            extends: None,
+            description: Some("Software Pulse Register."),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "ch0pulse",
+                    description: Some("Channel 0 Pulse Generation."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ch1pulse",
+                    description: Some("Channel 1 Pulse Generation."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ch2pulse",
+                    description: Some("Channel 2 Pulse Generation."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ch3pulse",
+                    description: Some("Channel 3 Pulse Generation."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ch4pulse",
+                    description: Some("Channel 4 Pulse Generation."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ch5pulse",
+                    description: Some("Channel 5 Pulse Generation."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ch6pulse",
+                    description: Some("Channel 6 Pulse Generation."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ch7pulse",
+                    description: Some("Channel 7 Pulse Generation."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ch8pulse",
+                    description: Some("Channel 8 Pulse Generation."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ch9pulse",
+                    description: Some("Channel 9 Pulse Generation."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ch10pulse",
+                    description: Some("Channel 10 Pulse Generation."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ch11pulse",
+                    description: Some("Channel 11 Pulse Generation."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+    ],
+    enums: &[
+        Enum {
+            name: "Ch0CtrlEdsel",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Bothedges",
+                    description: Some(
+                        "A one HFPERCLK clock cycle pulse is generated for every edge of the incoming signal.",
+                    ),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Negedge",
+                    description: Some(
+                        "A one HFPERCLK clock cycle pulse is generated for every negative edge of the incoming signal.",
+                    ),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Off",
+                    description: Some("Signal is left as it is."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Posedge",
+                    description: Some(
+                        "A one HFPERCLK cycle pulse is generated for every positive edge of the incoming signal.",
+                    ),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Ch0CtrlSourcesel",
+            description: None,
+            bit_size: 6,
+            variants: &[
+                EnumVariant {
+                    name: "Acmp0",
+                    description: Some("Analog Comparator 0."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Acmp1",
+                    description: Some("Analog Comparator 1."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Adc0",
+                    description: Some("Analog to Digital Converter 0."),
+                    value: 8,
+                },
+                EnumVariant {
+                    name: "Burtc",
+                    description: Some("Backup RTC."),
+                    value: 55,
+                },
+                EnumVariant {
+                    name: "Dac0",
+                    description: Some("Digital to Analog Converter 0."),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Gpioh",
+                    description: Some("General purpose Input/Output."),
+                    value: 49,
+                },
+                EnumVariant {
+                    name: "Gpiol",
+                    description: Some("General purpose Input/Output."),
+                    value: 48,
+                },
+                EnumVariant {
+                    name: "Lesensed",
+                    description: Some("Low Energy Sensor Interface."),
+                    value: 59,
+                },
+                EnumVariant {
+                    name: "Lesenseh",
+                    description: Some("Low Energy Sensor Interface."),
+                    value: 58,
+                },
+                EnumVariant {
+                    name: "Lesensel",
+                    description: Some("Low Energy Sensor Interface."),
+                    value: 57,
+                },
+                EnumVariant {
+                    name: "Letimer0",
+                    description: Some("Low Energy Timer 0."),
+                    value: 52,
+                },
+                EnumVariant {
+                    name: "None",
+                    description: Some("No source selected."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Rtc",
+                    description: Some("Real-Time Counter."),
+                    value: 40,
+                },
+                EnumVariant {
+                    name: "Timer0",
+                    description: Some("Timer 0."),
+                    value: 28,
+                },
+                EnumVariant {
+                    name: "Timer1",
+                    description: Some("Timer 1."),
+                    value: 29,
+                },
+                EnumVariant {
+                    name: "Timer2",
+                    description: Some("Timer 2."),
+                    value: 30,
+                },
+                EnumVariant {
+                    name: "Timer3",
+                    description: Some("Timer 3."),
+                    value: 31,
+                },
+                EnumVariant {
+                    name: "Uart0",
+                    description: Some("Universal Asynchronous Receiver/Transmitter 0."),
+                    value: 41,
+                },
+                EnumVariant {
+                    name: "Uart1",
+                    description: Some("Universal Asynchronous Receiver/Transmitter 1."),
+                    value: 42,
+                },
+                EnumVariant {
+                    name: "Usart0",
+                    description: Some("Universal Synchronous/Asynchronous Receiver/Transmitter 0."),
+                    value: 16,
+                },
+                EnumVariant {
+                    name: "Usart1",
+                    description: Some("Universal Synchronous/Asynchronous Receiver/Transmitter 1."),
+                    value: 17,
+                },
+                EnumVariant {
+                    name: "Usart2",
+                    description: Some("Universal Synchronous/Asynchronous Receiver/Transmitter 2."),
+                    value: 18,
+                },
+                EnumVariant {
+                    name: "Usb",
+                    description: Some("Universal Serial Bus Interface."),
+                    value: 36,
+                },
+                EnumVariant {
+                    name: "Vcmp",
+                    description: Some("Voltage Comparator."),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Ch10CtrlEdsel",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Bothedges",
+                    description: Some(
+                        "A one HFPERCLK clock cycle pulse is generated for every edge of the incoming signal.",
+                    ),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Negedge",
+                    description: Some(
+                        "A one HFPERCLK clock cycle pulse is generated for every negative edge of the incoming signal.",
+                    ),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Off",
+                    description: Some("Signal is left as it is."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Posedge",
+                    description: Some(
+                        "A one HFPERCLK cycle pulse is generated for every positive edge of the incoming signal.",
+                    ),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Ch10CtrlSourcesel",
+            description: None,
+            bit_size: 6,
+            variants: &[
+                EnumVariant {
+                    name: "Acmp0",
+                    description: Some("Analog Comparator 0."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Acmp1",
+                    description: Some("Analog Comparator 1."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Adc0",
+                    description: Some("Analog to Digital Converter 0."),
+                    value: 8,
+                },
+                EnumVariant {
+                    name: "Burtc",
+                    description: Some("Backup RTC."),
+                    value: 55,
+                },
+                EnumVariant {
+                    name: "Dac0",
+                    description: Some("Digital to Analog Converter 0."),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Gpioh",
+                    description: Some("General purpose Input/Output."),
+                    value: 49,
+                },
+                EnumVariant {
+                    name: "Gpiol",
+                    description: Some("General purpose Input/Output."),
+                    value: 48,
+                },
+                EnumVariant {
+                    name: "Lesensed",
+                    description: Some("Low Energy Sensor Interface."),
+                    value: 59,
+                },
+                EnumVariant {
+                    name: "Lesenseh",
+                    description: Some("Low Energy Sensor Interface."),
+                    value: 58,
+                },
+                EnumVariant {
+                    name: "Lesensel",
+                    description: Some("Low Energy Sensor Interface."),
+                    value: 57,
+                },
+                EnumVariant {
+                    name: "Letimer0",
+                    description: Some("Low Energy Timer 0."),
+                    value: 52,
+                },
+                EnumVariant {
+                    name: "None",
+                    description: Some("No source selected."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Rtc",
+                    description: Some("Real-Time Counter."),
+                    value: 40,
+                },
+                EnumVariant {
+                    name: "Timer0",
+                    description: Some("Timer 0."),
+                    value: 28,
+                },
+                EnumVariant {
+                    name: "Timer1",
+                    description: Some("Timer 1."),
+                    value: 29,
+                },
+                EnumVariant {
+                    name: "Timer2",
+                    description: Some("Timer 2."),
+                    value: 30,
+                },
+                EnumVariant {
+                    name: "Timer3",
+                    description: Some("Timer 3."),
+                    value: 31,
+                },
+                EnumVariant {
+                    name: "Uart0",
+                    description: Some("Universal Asynchronous Receiver/Transmitter 0."),
+                    value: 41,
+                },
+                EnumVariant {
+                    name: "Uart1",
+                    description: Some("Universal Asynchronous Receiver/Transmitter 1."),
+                    value: 42,
+                },
+                EnumVariant {
+                    name: "Usart0",
+                    description: Some("Universal Synchronous/Asynchronous Receiver/Transmitter 0."),
+                    value: 16,
+                },
+                EnumVariant {
+                    name: "Usart1",
+                    description: Some("Universal Synchronous/Asynchronous Receiver/Transmitter 1."),
+                    value: 17,
+                },
+                EnumVariant {
+                    name: "Usart2",
+                    description: Some("Universal Synchronous/Asynchronous Receiver/Transmitter 2."),
+                    value: 18,
+                },
+                EnumVariant {
+                    name: "Usb",
+                    description: Some("Universal Serial Bus Interface."),
+                    value: 36,
+                },
+                EnumVariant {
+                    name: "Vcmp",
+                    description: Some("Voltage Comparator."),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Ch11CtrlEdsel",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Bothedges",
+                    description: Some(
+                        "A one HFPERCLK clock cycle pulse is generated for every edge of the incoming signal.",
+                    ),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Negedge",
+                    description: Some(
+                        "A one HFPERCLK clock cycle pulse is generated for every negative edge of the incoming signal.",
+                    ),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Off",
+                    description: Some("Signal is left as it is."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Posedge",
+                    description: Some(
+                        "A one HFPERCLK cycle pulse is generated for every positive edge of the incoming signal.",
+                    ),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Ch11CtrlSourcesel",
+            description: None,
+            bit_size: 6,
+            variants: &[
+                EnumVariant {
+                    name: "Acmp0",
+                    description: Some("Analog Comparator 0."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Acmp1",
+                    description: Some("Analog Comparator 1."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Adc0",
+                    description: Some("Analog to Digital Converter 0."),
+                    value: 8,
+                },
+                EnumVariant {
+                    name: "Burtc",
+                    description: Some("Backup RTC."),
+                    value: 55,
+                },
+                EnumVariant {
+                    name: "Dac0",
+                    description: Some("Digital to Analog Converter 0."),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Gpioh",
+                    description: Some("General purpose Input/Output."),
+                    value: 49,
+                },
+                EnumVariant {
+                    name: "Gpiol",
+                    description: Some("General purpose Input/Output."),
+                    value: 48,
+                },
+                EnumVariant {
+                    name: "Lesensed",
+                    description: Some("Low Energy Sensor Interface."),
+                    value: 59,
+                },
+                EnumVariant {
+                    name: "Lesenseh",
+                    description: Some("Low Energy Sensor Interface."),
+                    value: 58,
+                },
+                EnumVariant {
+                    name: "Lesensel",
+                    description: Some("Low Energy Sensor Interface."),
+                    value: 57,
+                },
+                EnumVariant {
+                    name: "Letimer0",
+                    description: Some("Low Energy Timer 0."),
+                    value: 52,
+                },
+                EnumVariant {
+                    name: "None",
+                    description: Some("No source selected."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Rtc",
+                    description: Some("Real-Time Counter."),
+                    value: 40,
+                },
+                EnumVariant {
+                    name: "Timer0",
+                    description: Some("Timer 0."),
+                    value: 28,
+                },
+                EnumVariant {
+                    name: "Timer1",
+                    description: Some("Timer 1."),
+                    value: 29,
+                },
+                EnumVariant {
+                    name: "Timer2",
+                    description: Some("Timer 2."),
+                    value: 30,
+                },
+                EnumVariant {
+                    name: "Timer3",
+                    description: Some("Timer 3."),
+                    value: 31,
+                },
+                EnumVariant {
+                    name: "Uart0",
+                    description: Some("Universal Asynchronous Receiver/Transmitter 0."),
+                    value: 41,
+                },
+                EnumVariant {
+                    name: "Uart1",
+                    description: Some("Universal Asynchronous Receiver/Transmitter 1."),
+                    value: 42,
+                },
+                EnumVariant {
+                    name: "Usart0",
+                    description: Some("Universal Synchronous/Asynchronous Receiver/Transmitter 0."),
+                    value: 16,
+                },
+                EnumVariant {
+                    name: "Usart1",
+                    description: Some("Universal Synchronous/Asynchronous Receiver/Transmitter 1."),
+                    value: 17,
+                },
+                EnumVariant {
+                    name: "Usart2",
+                    description: Some("Universal Synchronous/Asynchronous Receiver/Transmitter 2."),
+                    value: 18,
+                },
+                EnumVariant {
+                    name: "Usb",
+                    description: Some("Universal Serial Bus Interface."),
+                    value: 36,
+                },
+                EnumVariant {
+                    name: "Vcmp",
+                    description: Some("Voltage Comparator."),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Ch1CtrlEdsel",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Bothedges",
+                    description: Some(
+                        "A one HFPERCLK clock cycle pulse is generated for every edge of the incoming signal.",
+                    ),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Negedge",
+                    description: Some(
+                        "A one HFPERCLK clock cycle pulse is generated for every negative edge of the incoming signal.",
+                    ),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Off",
+                    description: Some("Signal is left as it is."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Posedge",
+                    description: Some(
+                        "A one HFPERCLK cycle pulse is generated for every positive edge of the incoming signal.",
+                    ),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Ch1CtrlSourcesel",
+            description: None,
+            bit_size: 6,
+            variants: &[
+                EnumVariant {
+                    name: "Acmp0",
+                    description: Some("Analog Comparator 0."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Acmp1",
+                    description: Some("Analog Comparator 1."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Adc0",
+                    description: Some("Analog to Digital Converter 0."),
+                    value: 8,
+                },
+                EnumVariant {
+                    name: "Burtc",
+                    description: Some("Backup RTC."),
+                    value: 55,
+                },
+                EnumVariant {
+                    name: "Dac0",
+                    description: Some("Digital to Analog Converter 0."),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Gpioh",
+                    description: Some("General purpose Input/Output."),
+                    value: 49,
+                },
+                EnumVariant {
+                    name: "Gpiol",
+                    description: Some("General purpose Input/Output."),
+                    value: 48,
+                },
+                EnumVariant {
+                    name: "Lesensed",
+                    description: Some("Low Energy Sensor Interface."),
+                    value: 59,
+                },
+                EnumVariant {
+                    name: "Lesenseh",
+                    description: Some("Low Energy Sensor Interface."),
+                    value: 58,
+                },
+                EnumVariant {
+                    name: "Lesensel",
+                    description: Some("Low Energy Sensor Interface."),
+                    value: 57,
+                },
+                EnumVariant {
+                    name: "Letimer0",
+                    description: Some("Low Energy Timer 0."),
+                    value: 52,
+                },
+                EnumVariant {
+                    name: "None",
+                    description: Some("No source selected."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Rtc",
+                    description: Some("Real-Time Counter."),
+                    value: 40,
+                },
+                EnumVariant {
+                    name: "Timer0",
+                    description: Some("Timer 0."),
+                    value: 28,
+                },
+                EnumVariant {
+                    name: "Timer1",
+                    description: Some("Timer 1."),
+                    value: 29,
+                },
+                EnumVariant {
+                    name: "Timer2",
+                    description: Some("Timer 2."),
+                    value: 30,
+                },
+                EnumVariant {
+                    name: "Timer3",
+                    description: Some("Timer 3."),
+                    value: 31,
+                },
+                EnumVariant {
+                    name: "Uart0",
+                    description: Some("Universal Asynchronous Receiver/Transmitter 0."),
+                    value: 41,
+                },
+                EnumVariant {
+                    name: "Uart1",
+                    description: Some("Universal Asynchronous Receiver/Transmitter 1."),
+                    value: 42,
+                },
+                EnumVariant {
+                    name: "Usart0",
+                    description: Some("Universal Synchronous/Asynchronous Receiver/Transmitter 0."),
+                    value: 16,
+                },
+                EnumVariant {
+                    name: "Usart1",
+                    description: Some("Universal Synchronous/Asynchronous Receiver/Transmitter 1."),
+                    value: 17,
+                },
+                EnumVariant {
+                    name: "Usart2",
+                    description: Some("Universal Synchronous/Asynchronous Receiver/Transmitter 2."),
+                    value: 18,
+                },
+                EnumVariant {
+                    name: "Usb",
+                    description: Some("Universal Serial Bus Interface."),
+                    value: 36,
+                },
+                EnumVariant {
+                    name: "Vcmp",
+                    description: Some("Voltage Comparator."),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Ch2CtrlEdsel",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Bothedges",
+                    description: Some(
+                        "A one HFPERCLK clock cycle pulse is generated for every edge of the incoming signal.",
+                    ),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Negedge",
+                    description: Some(
+                        "A one HFPERCLK clock cycle pulse is generated for every negative edge of the incoming signal.",
+                    ),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Off",
+                    description: Some("Signal is left as it is."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Posedge",
+                    description: Some(
+                        "A one HFPERCLK cycle pulse is generated for every positive edge of the incoming signal.",
+                    ),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Ch2CtrlSourcesel",
+            description: None,
+            bit_size: 6,
+            variants: &[
+                EnumVariant {
+                    name: "Acmp0",
+                    description: Some("Analog Comparator 0."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Acmp1",
+                    description: Some("Analog Comparator 1."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Adc0",
+                    description: Some("Analog to Digital Converter 0."),
+                    value: 8,
+                },
+                EnumVariant {
+                    name: "Burtc",
+                    description: Some("Backup RTC."),
+                    value: 55,
+                },
+                EnumVariant {
+                    name: "Dac0",
+                    description: Some("Digital to Analog Converter 0."),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Gpioh",
+                    description: Some("General purpose Input/Output."),
+                    value: 49,
+                },
+                EnumVariant {
+                    name: "Gpiol",
+                    description: Some("General purpose Input/Output."),
+                    value: 48,
+                },
+                EnumVariant {
+                    name: "Lesensed",
+                    description: Some("Low Energy Sensor Interface."),
+                    value: 59,
+                },
+                EnumVariant {
+                    name: "Lesenseh",
+                    description: Some("Low Energy Sensor Interface."),
+                    value: 58,
+                },
+                EnumVariant {
+                    name: "Lesensel",
+                    description: Some("Low Energy Sensor Interface."),
+                    value: 57,
+                },
+                EnumVariant {
+                    name: "Letimer0",
+                    description: Some("Low Energy Timer 0."),
+                    value: 52,
+                },
+                EnumVariant {
+                    name: "None",
+                    description: Some("No source selected."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Rtc",
+                    description: Some("Real-Time Counter."),
+                    value: 40,
+                },
+                EnumVariant {
+                    name: "Timer0",
+                    description: Some("Timer 0."),
+                    value: 28,
+                },
+                EnumVariant {
+                    name: "Timer1",
+                    description: Some("Timer 1."),
+                    value: 29,
+                },
+                EnumVariant {
+                    name: "Timer2",
+                    description: Some("Timer 2."),
+                    value: 30,
+                },
+                EnumVariant {
+                    name: "Timer3",
+                    description: Some("Timer 3."),
+                    value: 31,
+                },
+                EnumVariant {
+                    name: "Uart0",
+                    description: Some("Universal Asynchronous Receiver/Transmitter 0."),
+                    value: 41,
+                },
+                EnumVariant {
+                    name: "Uart1",
+                    description: Some("Universal Asynchronous Receiver/Transmitter 1."),
+                    value: 42,
+                },
+                EnumVariant {
+                    name: "Usart0",
+                    description: Some("Universal Synchronous/Asynchronous Receiver/Transmitter 0."),
+                    value: 16,
+                },
+                EnumVariant {
+                    name: "Usart1",
+                    description: Some("Universal Synchronous/Asynchronous Receiver/Transmitter 1."),
+                    value: 17,
+                },
+                EnumVariant {
+                    name: "Usart2",
+                    description: Some("Universal Synchronous/Asynchronous Receiver/Transmitter 2."),
+                    value: 18,
+                },
+                EnumVariant {
+                    name: "Usb",
+                    description: Some("Universal Serial Bus Interface."),
+                    value: 36,
+                },
+                EnumVariant {
+                    name: "Vcmp",
+                    description: Some("Voltage Comparator."),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Ch3CtrlEdsel",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Bothedges",
+                    description: Some(
+                        "A one HFPERCLK clock cycle pulse is generated for every edge of the incoming signal.",
+                    ),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Negedge",
+                    description: Some(
+                        "A one HFPERCLK clock cycle pulse is generated for every negative edge of the incoming signal.",
+                    ),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Off",
+                    description: Some("Signal is left as it is."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Posedge",
+                    description: Some(
+                        "A one HFPERCLK cycle pulse is generated for every positive edge of the incoming signal.",
+                    ),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Ch3CtrlSourcesel",
+            description: None,
+            bit_size: 6,
+            variants: &[
+                EnumVariant {
+                    name: "Acmp0",
+                    description: Some("Analog Comparator 0."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Acmp1",
+                    description: Some("Analog Comparator 1."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Adc0",
+                    description: Some("Analog to Digital Converter 0."),
+                    value: 8,
+                },
+                EnumVariant {
+                    name: "Burtc",
+                    description: Some("Backup RTC."),
+                    value: 55,
+                },
+                EnumVariant {
+                    name: "Dac0",
+                    description: Some("Digital to Analog Converter 0."),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Gpioh",
+                    description: Some("General purpose Input/Output."),
+                    value: 49,
+                },
+                EnumVariant {
+                    name: "Gpiol",
+                    description: Some("General purpose Input/Output."),
+                    value: 48,
+                },
+                EnumVariant {
+                    name: "Lesensed",
+                    description: Some("Low Energy Sensor Interface."),
+                    value: 59,
+                },
+                EnumVariant {
+                    name: "Lesenseh",
+                    description: Some("Low Energy Sensor Interface."),
+                    value: 58,
+                },
+                EnumVariant {
+                    name: "Lesensel",
+                    description: Some("Low Energy Sensor Interface."),
+                    value: 57,
+                },
+                EnumVariant {
+                    name: "Letimer0",
+                    description: Some("Low Energy Timer 0."),
+                    value: 52,
+                },
+                EnumVariant {
+                    name: "None",
+                    description: Some("No source selected."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Rtc",
+                    description: Some("Real-Time Counter."),
+                    value: 40,
+                },
+                EnumVariant {
+                    name: "Timer0",
+                    description: Some("Timer 0."),
+                    value: 28,
+                },
+                EnumVariant {
+                    name: "Timer1",
+                    description: Some("Timer 1."),
+                    value: 29,
+                },
+                EnumVariant {
+                    name: "Timer2",
+                    description: Some("Timer 2."),
+                    value: 30,
+                },
+                EnumVariant {
+                    name: "Timer3",
+                    description: Some("Timer 3."),
+                    value: 31,
+                },
+                EnumVariant {
+                    name: "Uart0",
+                    description: Some("Universal Asynchronous Receiver/Transmitter 0."),
+                    value: 41,
+                },
+                EnumVariant {
+                    name: "Uart1",
+                    description: Some("Universal Asynchronous Receiver/Transmitter 1."),
+                    value: 42,
+                },
+                EnumVariant {
+                    name: "Usart0",
+                    description: Some("Universal Synchronous/Asynchronous Receiver/Transmitter 0."),
+                    value: 16,
+                },
+                EnumVariant {
+                    name: "Usart1",
+                    description: Some("Universal Synchronous/Asynchronous Receiver/Transmitter 1."),
+                    value: 17,
+                },
+                EnumVariant {
+                    name: "Usart2",
+                    description: Some("Universal Synchronous/Asynchronous Receiver/Transmitter 2."),
+                    value: 18,
+                },
+                EnumVariant {
+                    name: "Usb",
+                    description: Some("Universal Serial Bus Interface."),
+                    value: 36,
+                },
+                EnumVariant {
+                    name: "Vcmp",
+                    description: Some("Voltage Comparator."),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Ch4CtrlEdsel",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Bothedges",
+                    description: Some(
+                        "A one HFPERCLK clock cycle pulse is generated for every edge of the incoming signal.",
+                    ),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Negedge",
+                    description: Some(
+                        "A one HFPERCLK clock cycle pulse is generated for every negative edge of the incoming signal.",
+                    ),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Off",
+                    description: Some("Signal is left as it is."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Posedge",
+                    description: Some(
+                        "A one HFPERCLK cycle pulse is generated for every positive edge of the incoming signal.",
+                    ),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Ch4CtrlSourcesel",
+            description: None,
+            bit_size: 6,
+            variants: &[
+                EnumVariant {
+                    name: "Acmp0",
+                    description: Some("Analog Comparator 0."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Acmp1",
+                    description: Some("Analog Comparator 1."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Adc0",
+                    description: Some("Analog to Digital Converter 0."),
+                    value: 8,
+                },
+                EnumVariant {
+                    name: "Burtc",
+                    description: Some("Backup RTC."),
+                    value: 55,
+                },
+                EnumVariant {
+                    name: "Dac0",
+                    description: Some("Digital to Analog Converter 0."),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Gpioh",
+                    description: Some("General purpose Input/Output."),
+                    value: 49,
+                },
+                EnumVariant {
+                    name: "Gpiol",
+                    description: Some("General purpose Input/Output."),
+                    value: 48,
+                },
+                EnumVariant {
+                    name: "Lesensed",
+                    description: Some("Low Energy Sensor Interface."),
+                    value: 59,
+                },
+                EnumVariant {
+                    name: "Lesenseh",
+                    description: Some("Low Energy Sensor Interface."),
+                    value: 58,
+                },
+                EnumVariant {
+                    name: "Lesensel",
+                    description: Some("Low Energy Sensor Interface."),
+                    value: 57,
+                },
+                EnumVariant {
+                    name: "Letimer0",
+                    description: Some("Low Energy Timer 0."),
+                    value: 52,
+                },
+                EnumVariant {
+                    name: "None",
+                    description: Some("No source selected."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Rtc",
+                    description: Some("Real-Time Counter."),
+                    value: 40,
+                },
+                EnumVariant {
+                    name: "Timer0",
+                    description: Some("Timer 0."),
+                    value: 28,
+                },
+                EnumVariant {
+                    name: "Timer1",
+                    description: Some("Timer 1."),
+                    value: 29,
+                },
+                EnumVariant {
+                    name: "Timer2",
+                    description: Some("Timer 2."),
+                    value: 30,
+                },
+                EnumVariant {
+                    name: "Timer3",
+                    description: Some("Timer 3."),
+                    value: 31,
+                },
+                EnumVariant {
+                    name: "Uart0",
+                    description: Some("Universal Asynchronous Receiver/Transmitter 0."),
+                    value: 41,
+                },
+                EnumVariant {
+                    name: "Uart1",
+                    description: Some("Universal Asynchronous Receiver/Transmitter 1."),
+                    value: 42,
+                },
+                EnumVariant {
+                    name: "Usart0",
+                    description: Some("Universal Synchronous/Asynchronous Receiver/Transmitter 0."),
+                    value: 16,
+                },
+                EnumVariant {
+                    name: "Usart1",
+                    description: Some("Universal Synchronous/Asynchronous Receiver/Transmitter 1."),
+                    value: 17,
+                },
+                EnumVariant {
+                    name: "Usart2",
+                    description: Some("Universal Synchronous/Asynchronous Receiver/Transmitter 2."),
+                    value: 18,
+                },
+                EnumVariant {
+                    name: "Usb",
+                    description: Some("Universal Serial Bus Interface."),
+                    value: 36,
+                },
+                EnumVariant {
+                    name: "Vcmp",
+                    description: Some("Voltage Comparator."),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Ch5CtrlEdsel",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Bothedges",
+                    description: Some(
+                        "A one HFPERCLK clock cycle pulse is generated for every edge of the incoming signal.",
+                    ),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Negedge",
+                    description: Some(
+                        "A one HFPERCLK clock cycle pulse is generated for every negative edge of the incoming signal.",
+                    ),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Off",
+                    description: Some("Signal is left as it is."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Posedge",
+                    description: Some(
+                        "A one HFPERCLK cycle pulse is generated for every positive edge of the incoming signal.",
+                    ),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Ch5CtrlSourcesel",
+            description: None,
+            bit_size: 6,
+            variants: &[
+                EnumVariant {
+                    name: "Acmp0",
+                    description: Some("Analog Comparator 0."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Acmp1",
+                    description: Some("Analog Comparator 1."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Adc0",
+                    description: Some("Analog to Digital Converter 0."),
+                    value: 8,
+                },
+                EnumVariant {
+                    name: "Burtc",
+                    description: Some("Backup RTC."),
+                    value: 55,
+                },
+                EnumVariant {
+                    name: "Dac0",
+                    description: Some("Digital to Analog Converter 0."),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Gpioh",
+                    description: Some("General purpose Input/Output."),
+                    value: 49,
+                },
+                EnumVariant {
+                    name: "Gpiol",
+                    description: Some("General purpose Input/Output."),
+                    value: 48,
+                },
+                EnumVariant {
+                    name: "Lesensed",
+                    description: Some("Low Energy Sensor Interface."),
+                    value: 59,
+                },
+                EnumVariant {
+                    name: "Lesenseh",
+                    description: Some("Low Energy Sensor Interface."),
+                    value: 58,
+                },
+                EnumVariant {
+                    name: "Lesensel",
+                    description: Some("Low Energy Sensor Interface."),
+                    value: 57,
+                },
+                EnumVariant {
+                    name: "Letimer0",
+                    description: Some("Low Energy Timer 0."),
+                    value: 52,
+                },
+                EnumVariant {
+                    name: "None",
+                    description: Some("No source selected."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Rtc",
+                    description: Some("Real-Time Counter."),
+                    value: 40,
+                },
+                EnumVariant {
+                    name: "Timer0",
+                    description: Some("Timer 0."),
+                    value: 28,
+                },
+                EnumVariant {
+                    name: "Timer1",
+                    description: Some("Timer 1."),
+                    value: 29,
+                },
+                EnumVariant {
+                    name: "Timer2",
+                    description: Some("Timer 2."),
+                    value: 30,
+                },
+                EnumVariant {
+                    name: "Timer3",
+                    description: Some("Timer 3."),
+                    value: 31,
+                },
+                EnumVariant {
+                    name: "Uart0",
+                    description: Some("Universal Asynchronous Receiver/Transmitter 0."),
+                    value: 41,
+                },
+                EnumVariant {
+                    name: "Uart1",
+                    description: Some("Universal Asynchronous Receiver/Transmitter 1."),
+                    value: 42,
+                },
+                EnumVariant {
+                    name: "Usart0",
+                    description: Some("Universal Synchronous/Asynchronous Receiver/Transmitter 0."),
+                    value: 16,
+                },
+                EnumVariant {
+                    name: "Usart1",
+                    description: Some("Universal Synchronous/Asynchronous Receiver/Transmitter 1."),
+                    value: 17,
+                },
+                EnumVariant {
+                    name: "Usart2",
+                    description: Some("Universal Synchronous/Asynchronous Receiver/Transmitter 2."),
+                    value: 18,
+                },
+                EnumVariant {
+                    name: "Usb",
+                    description: Some("Universal Serial Bus Interface."),
+                    value: 36,
+                },
+                EnumVariant {
+                    name: "Vcmp",
+                    description: Some("Voltage Comparator."),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Ch6CtrlEdsel",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Bothedges",
+                    description: Some(
+                        "A one HFPERCLK clock cycle pulse is generated for every edge of the incoming signal.",
+                    ),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Negedge",
+                    description: Some(
+                        "A one HFPERCLK clock cycle pulse is generated for every negative edge of the incoming signal.",
+                    ),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Off",
+                    description: Some("Signal is left as it is."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Posedge",
+                    description: Some(
+                        "A one HFPERCLK cycle pulse is generated for every positive edge of the incoming signal.",
+                    ),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Ch6CtrlSourcesel",
+            description: None,
+            bit_size: 6,
+            variants: &[
+                EnumVariant {
+                    name: "Acmp0",
+                    description: Some("Analog Comparator 0."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Acmp1",
+                    description: Some("Analog Comparator 1."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Adc0",
+                    description: Some("Analog to Digital Converter 0."),
+                    value: 8,
+                },
+                EnumVariant {
+                    name: "Burtc",
+                    description: Some("Backup RTC."),
+                    value: 55,
+                },
+                EnumVariant {
+                    name: "Dac0",
+                    description: Some("Digital to Analog Converter 0."),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Gpioh",
+                    description: Some("General purpose Input/Output."),
+                    value: 49,
+                },
+                EnumVariant {
+                    name: "Gpiol",
+                    description: Some("General purpose Input/Output."),
+                    value: 48,
+                },
+                EnumVariant {
+                    name: "Lesensed",
+                    description: Some("Low Energy Sensor Interface."),
+                    value: 59,
+                },
+                EnumVariant {
+                    name: "Lesenseh",
+                    description: Some("Low Energy Sensor Interface."),
+                    value: 58,
+                },
+                EnumVariant {
+                    name: "Lesensel",
+                    description: Some("Low Energy Sensor Interface."),
+                    value: 57,
+                },
+                EnumVariant {
+                    name: "Letimer0",
+                    description: Some("Low Energy Timer 0."),
+                    value: 52,
+                },
+                EnumVariant {
+                    name: "None",
+                    description: Some("No source selected."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Rtc",
+                    description: Some("Real-Time Counter."),
+                    value: 40,
+                },
+                EnumVariant {
+                    name: "Timer0",
+                    description: Some("Timer 0."),
+                    value: 28,
+                },
+                EnumVariant {
+                    name: "Timer1",
+                    description: Some("Timer 1."),
+                    value: 29,
+                },
+                EnumVariant {
+                    name: "Timer2",
+                    description: Some("Timer 2."),
+                    value: 30,
+                },
+                EnumVariant {
+                    name: "Timer3",
+                    description: Some("Timer 3."),
+                    value: 31,
+                },
+                EnumVariant {
+                    name: "Uart0",
+                    description: Some("Universal Asynchronous Receiver/Transmitter 0."),
+                    value: 41,
+                },
+                EnumVariant {
+                    name: "Uart1",
+                    description: Some("Universal Asynchronous Receiver/Transmitter 1."),
+                    value: 42,
+                },
+                EnumVariant {
+                    name: "Usart0",
+                    description: Some("Universal Synchronous/Asynchronous Receiver/Transmitter 0."),
+                    value: 16,
+                },
+                EnumVariant {
+                    name: "Usart1",
+                    description: Some("Universal Synchronous/Asynchronous Receiver/Transmitter 1."),
+                    value: 17,
+                },
+                EnumVariant {
+                    name: "Usart2",
+                    description: Some("Universal Synchronous/Asynchronous Receiver/Transmitter 2."),
+                    value: 18,
+                },
+                EnumVariant {
+                    name: "Usb",
+                    description: Some("Universal Serial Bus Interface."),
+                    value: 36,
+                },
+                EnumVariant {
+                    name: "Vcmp",
+                    description: Some("Voltage Comparator."),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Ch7CtrlEdsel",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Bothedges",
+                    description: Some(
+                        "A one HFPERCLK clock cycle pulse is generated for every edge of the incoming signal.",
+                    ),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Negedge",
+                    description: Some(
+                        "A one HFPERCLK clock cycle pulse is generated for every negative edge of the incoming signal.",
+                    ),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Off",
+                    description: Some("Signal is left as it is."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Posedge",
+                    description: Some(
+                        "A one HFPERCLK cycle pulse is generated for every positive edge of the incoming signal.",
+                    ),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Ch7CtrlSourcesel",
+            description: None,
+            bit_size: 6,
+            variants: &[
+                EnumVariant {
+                    name: "Acmp0",
+                    description: Some("Analog Comparator 0."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Acmp1",
+                    description: Some("Analog Comparator 1."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Adc0",
+                    description: Some("Analog to Digital Converter 0."),
+                    value: 8,
+                },
+                EnumVariant {
+                    name: "Burtc",
+                    description: Some("Backup RTC."),
+                    value: 55,
+                },
+                EnumVariant {
+                    name: "Dac0",
+                    description: Some("Digital to Analog Converter 0."),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Gpioh",
+                    description: Some("General purpose Input/Output."),
+                    value: 49,
+                },
+                EnumVariant {
+                    name: "Gpiol",
+                    description: Some("General purpose Input/Output."),
+                    value: 48,
+                },
+                EnumVariant {
+                    name: "Lesensed",
+                    description: Some("Low Energy Sensor Interface."),
+                    value: 59,
+                },
+                EnumVariant {
+                    name: "Lesenseh",
+                    description: Some("Low Energy Sensor Interface."),
+                    value: 58,
+                },
+                EnumVariant {
+                    name: "Lesensel",
+                    description: Some("Low Energy Sensor Interface."),
+                    value: 57,
+                },
+                EnumVariant {
+                    name: "Letimer0",
+                    description: Some("Low Energy Timer 0."),
+                    value: 52,
+                },
+                EnumVariant {
+                    name: "None",
+                    description: Some("No source selected."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Rtc",
+                    description: Some("Real-Time Counter."),
+                    value: 40,
+                },
+                EnumVariant {
+                    name: "Timer0",
+                    description: Some("Timer 0."),
+                    value: 28,
+                },
+                EnumVariant {
+                    name: "Timer1",
+                    description: Some("Timer 1."),
+                    value: 29,
+                },
+                EnumVariant {
+                    name: "Timer2",
+                    description: Some("Timer 2."),
+                    value: 30,
+                },
+                EnumVariant {
+                    name: "Timer3",
+                    description: Some("Timer 3."),
+                    value: 31,
+                },
+                EnumVariant {
+                    name: "Uart0",
+                    description: Some("Universal Asynchronous Receiver/Transmitter 0."),
+                    value: 41,
+                },
+                EnumVariant {
+                    name: "Uart1",
+                    description: Some("Universal Asynchronous Receiver/Transmitter 1."),
+                    value: 42,
+                },
+                EnumVariant {
+                    name: "Usart0",
+                    description: Some("Universal Synchronous/Asynchronous Receiver/Transmitter 0."),
+                    value: 16,
+                },
+                EnumVariant {
+                    name: "Usart1",
+                    description: Some("Universal Synchronous/Asynchronous Receiver/Transmitter 1."),
+                    value: 17,
+                },
+                EnumVariant {
+                    name: "Usart2",
+                    description: Some("Universal Synchronous/Asynchronous Receiver/Transmitter 2."),
+                    value: 18,
+                },
+                EnumVariant {
+                    name: "Usb",
+                    description: Some("Universal Serial Bus Interface."),
+                    value: 36,
+                },
+                EnumVariant {
+                    name: "Vcmp",
+                    description: Some("Voltage Comparator."),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Ch8CtrlEdsel",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Bothedges",
+                    description: Some(
+                        "A one HFPERCLK clock cycle pulse is generated for every edge of the incoming signal.",
+                    ),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Negedge",
+                    description: Some(
+                        "A one HFPERCLK clock cycle pulse is generated for every negative edge of the incoming signal.",
+                    ),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Off",
+                    description: Some("Signal is left as it is."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Posedge",
+                    description: Some(
+                        "A one HFPERCLK cycle pulse is generated for every positive edge of the incoming signal.",
+                    ),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Ch8CtrlSourcesel",
+            description: None,
+            bit_size: 6,
+            variants: &[
+                EnumVariant {
+                    name: "Acmp0",
+                    description: Some("Analog Comparator 0."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Acmp1",
+                    description: Some("Analog Comparator 1."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Adc0",
+                    description: Some("Analog to Digital Converter 0."),
+                    value: 8,
+                },
+                EnumVariant {
+                    name: "Burtc",
+                    description: Some("Backup RTC."),
+                    value: 55,
+                },
+                EnumVariant {
+                    name: "Dac0",
+                    description: Some("Digital to Analog Converter 0."),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Gpioh",
+                    description: Some("General purpose Input/Output."),
+                    value: 49,
+                },
+                EnumVariant {
+                    name: "Gpiol",
+                    description: Some("General purpose Input/Output."),
+                    value: 48,
+                },
+                EnumVariant {
+                    name: "Lesensed",
+                    description: Some("Low Energy Sensor Interface."),
+                    value: 59,
+                },
+                EnumVariant {
+                    name: "Lesenseh",
+                    description: Some("Low Energy Sensor Interface."),
+                    value: 58,
+                },
+                EnumVariant {
+                    name: "Lesensel",
+                    description: Some("Low Energy Sensor Interface."),
+                    value: 57,
+                },
+                EnumVariant {
+                    name: "Letimer0",
+                    description: Some("Low Energy Timer 0."),
+                    value: 52,
+                },
+                EnumVariant {
+                    name: "None",
+                    description: Some("No source selected."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Rtc",
+                    description: Some("Real-Time Counter."),
+                    value: 40,
+                },
+                EnumVariant {
+                    name: "Timer0",
+                    description: Some("Timer 0."),
+                    value: 28,
+                },
+                EnumVariant {
+                    name: "Timer1",
+                    description: Some("Timer 1."),
+                    value: 29,
+                },
+                EnumVariant {
+                    name: "Timer2",
+                    description: Some("Timer 2."),
+                    value: 30,
+                },
+                EnumVariant {
+                    name: "Timer3",
+                    description: Some("Timer 3."),
+                    value: 31,
+                },
+                EnumVariant {
+                    name: "Uart0",
+                    description: Some("Universal Asynchronous Receiver/Transmitter 0."),
+                    value: 41,
+                },
+                EnumVariant {
+                    name: "Uart1",
+                    description: Some("Universal Asynchronous Receiver/Transmitter 1."),
+                    value: 42,
+                },
+                EnumVariant {
+                    name: "Usart0",
+                    description: Some("Universal Synchronous/Asynchronous Receiver/Transmitter 0."),
+                    value: 16,
+                },
+                EnumVariant {
+                    name: "Usart1",
+                    description: Some("Universal Synchronous/Asynchronous Receiver/Transmitter 1."),
+                    value: 17,
+                },
+                EnumVariant {
+                    name: "Usart2",
+                    description: Some("Universal Synchronous/Asynchronous Receiver/Transmitter 2."),
+                    value: 18,
+                },
+                EnumVariant {
+                    name: "Usb",
+                    description: Some("Universal Serial Bus Interface."),
+                    value: 36,
+                },
+                EnumVariant {
+                    name: "Vcmp",
+                    description: Some("Voltage Comparator."),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Ch9CtrlEdsel",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Bothedges",
+                    description: Some(
+                        "A one HFPERCLK clock cycle pulse is generated for every edge of the incoming signal.",
+                    ),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Negedge",
+                    description: Some(
+                        "A one HFPERCLK clock cycle pulse is generated for every negative edge of the incoming signal.",
+                    ),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Off",
+                    description: Some("Signal is left as it is."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Posedge",
+                    description: Some(
+                        "A one HFPERCLK cycle pulse is generated for every positive edge of the incoming signal.",
+                    ),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Ch9CtrlSourcesel",
+            description: None,
+            bit_size: 6,
+            variants: &[
+                EnumVariant {
+                    name: "Acmp0",
+                    description: Some("Analog Comparator 0."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Acmp1",
+                    description: Some("Analog Comparator 1."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Adc0",
+                    description: Some("Analog to Digital Converter 0."),
+                    value: 8,
+                },
+                EnumVariant {
+                    name: "Burtc",
+                    description: Some("Backup RTC."),
+                    value: 55,
+                },
+                EnumVariant {
+                    name: "Dac0",
+                    description: Some("Digital to Analog Converter 0."),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Gpioh",
+                    description: Some("General purpose Input/Output."),
+                    value: 49,
+                },
+                EnumVariant {
+                    name: "Gpiol",
+                    description: Some("General purpose Input/Output."),
+                    value: 48,
+                },
+                EnumVariant {
+                    name: "Lesensed",
+                    description: Some("Low Energy Sensor Interface."),
+                    value: 59,
+                },
+                EnumVariant {
+                    name: "Lesenseh",
+                    description: Some("Low Energy Sensor Interface."),
+                    value: 58,
+                },
+                EnumVariant {
+                    name: "Lesensel",
+                    description: Some("Low Energy Sensor Interface."),
+                    value: 57,
+                },
+                EnumVariant {
+                    name: "Letimer0",
+                    description: Some("Low Energy Timer 0."),
+                    value: 52,
+                },
+                EnumVariant {
+                    name: "None",
+                    description: Some("No source selected."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Rtc",
+                    description: Some("Real-Time Counter."),
+                    value: 40,
+                },
+                EnumVariant {
+                    name: "Timer0",
+                    description: Some("Timer 0."),
+                    value: 28,
+                },
+                EnumVariant {
+                    name: "Timer1",
+                    description: Some("Timer 1."),
+                    value: 29,
+                },
+                EnumVariant {
+                    name: "Timer2",
+                    description: Some("Timer 2."),
+                    value: 30,
+                },
+                EnumVariant {
+                    name: "Timer3",
+                    description: Some("Timer 3."),
+                    value: 31,
+                },
+                EnumVariant {
+                    name: "Uart0",
+                    description: Some("Universal Asynchronous Receiver/Transmitter 0."),
+                    value: 41,
+                },
+                EnumVariant {
+                    name: "Uart1",
+                    description: Some("Universal Asynchronous Receiver/Transmitter 1."),
+                    value: 42,
+                },
+                EnumVariant {
+                    name: "Usart0",
+                    description: Some("Universal Synchronous/Asynchronous Receiver/Transmitter 0."),
+                    value: 16,
+                },
+                EnumVariant {
+                    name: "Usart1",
+                    description: Some("Universal Synchronous/Asynchronous Receiver/Transmitter 1."),
+                    value: 17,
+                },
+                EnumVariant {
+                    name: "Usart2",
+                    description: Some("Universal Synchronous/Asynchronous Receiver/Transmitter 2."),
+                    value: 18,
+                },
+                EnumVariant {
+                    name: "Usb",
+                    description: Some("Universal Serial Bus Interface."),
+                    value: 36,
+                },
+                EnumVariant {
+                    name: "Vcmp",
+                    description: Some("Voltage Comparator."),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Location",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Loc0",
+                    description: Some("Location 0."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Loc1",
+                    description: Some("Location 1."),
+                    value: 1,
+                },
+            ],
+        },
+    ],
+};

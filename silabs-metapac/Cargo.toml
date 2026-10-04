@@ -1,17 +1,27 @@
 [package]
 name = "silabs-metapac"
-version = "0.5.0"
-edition = "2024"
+version = "0.6.0"
+edition = "2021"
+rust-version = "1.83"
 license = "MIT OR Apache-2.0"
 description = "Peripheral Access Crate (PAC) for all Silicon Labs chips, including metadata."
 repository = "https://github.com/andresv/silabs-data-generated"
+keywords = ["silabs", "efr32", "efm32", "pac", "embedded"]
+categories = ["embedded", "no-std", "hardware-support"]
+# Passes the chip's cfgs to direct dependents as `DEP_SILABS_METAPAC_*`
+# (see build.rs). Also makes Cargo keep a single silabs-metapac in the
+# dependency graph, which the chip feature on the user's dependency needs.
+links = "silabs-metapac"
 
 # cargo publish cannot infer files used through include!().
 include = [
     "**/*.rs",
     "**/*.x",
+    "**/*.txt",
     "Cargo.toml",
     "README.md",
+    "LICENSE-MIT",
+    "LICENSE-APACHE",
     "build.rs",
 ]
 
@@ -26,7 +36,7 @@ cortex-m = "0.7"
 # `device` feature is required for the `cortex_m_rt::interrupt` proc-macro
 # attribute referenced by the chiptool-emitted Interrupt enum.
 cortex-m-rt = { version = "0.7", features = ["device"], optional = true }
-defmt = { version = "0.3", optional = true }
+defmt = { version = "1", optional = true }
 
 [features]
 default = ["pac"]
@@ -45,7 +55,53 @@ defmt = ["dep:defmt"]
 
 rt = ["cortex-m-rt"]
 
+# Put the chip's `memory.x` (first flash and first RAM region) on the
+# linker search path. Leave it off when the application has its own.
+memory-x = []
+
 # Chip-selection features
+efm32gg230f1024 = []
+efm32gg230f512 = []
+efm32gg232f1024 = []
+efm32gg232f512 = []
+efm32gg280f1024 = []
+efm32gg280f512 = []
+efm32gg290f1024 = []
+efm32gg290f512 = []
+efm32gg295f1024 = []
+efm32gg295f512 = []
+efm32gg330f1024 = []
+efm32gg330f512 = []
+efm32gg332f1024 = []
+efm32gg332f512 = []
+efm32gg380f1024 = []
+efm32gg380f512 = []
+efm32gg390f1024 = []
+efm32gg390f512 = []
+efm32gg395f1024 = []
+efm32gg395f512 = []
+efm32gg840f1024 = []
+efm32gg840f512 = []
+efm32gg842f1024 = []
+efm32gg842f512 = []
+efm32gg880f1024 = []
+efm32gg880f512 = []
+efm32gg890f1024 = []
+efm32gg890f512 = []
+efm32gg895f1024 = []
+efm32gg895f512 = []
+efm32gg900f1024 = []
+efm32gg900f512 = []
+efm32gg940f1024 = []
+efm32gg940f512 = []
+efm32gg942f1024 = []
+efm32gg942f512 = []
+efm32gg980f1024 = []
+efm32gg980f512 = []
+efm32gg990f1024 = []
+efm32gg990f512 = []
+efm32gg995f1024 = []
+efm32gg995f512 = []
 efr32fg25a021f256im56 = []
 efr32fg25a021f512im56 = []
 efr32fg25a111f1152im56 = []
